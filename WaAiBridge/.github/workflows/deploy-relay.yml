@@ -1,0 +1,17 @@
+# Optional: Cloudflare dashboard ke bajaye GitHub se relay deploy karna.
+# Repo → Settings → Secrets → CLOUDFLARE_API_TOKEN aur CLOUDFLARE_ACCOUNT_ID banayein.
+name: Deploy Relay
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: relay
